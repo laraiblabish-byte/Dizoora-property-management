@@ -1,0 +1,283 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --bg-main: #F5F7FB;
+  --bg-nav: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #F8FAFC;
+  --accent-primary: #7C5DFA;
+  --accent-secondary: #10B981;
+  --text-main: #172033;
+  --text-muted: #64748B;
+  --border-subtle: #E5EAF2;
+  --status-success: #22C55E;
+  --status-warning: #F59E0B;
+  --status-danger: #EF4444;
+  color-scheme: light;
+}
+
+:root.dark {
+  --bg-main: #1A182B;
+  --bg-nav: #161426;
+  --bg-card: #24223B;
+  --bg-elevated: #2E2B4A;
+  --accent-primary: #7C5DFA;
+  --accent-secondary: #20E370;
+  --text-main: #F1F0F9;
+  --text-muted: #9A96B8;
+  --border-subtle: #353254;
+  --status-success: #20E370;
+  --status-warning: #F5B731;
+  --status-danger: #F43F5E;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    overflow-x: hidden;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Velvety Card & Nested Surface Helpers */
+.dz-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 180ms ease;
+}
+
+.dark .dz-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 10px 30px -10px rgba(10, 8, 22, 0.6);
+}
+
+.dz-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.dark .dz-elevated {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.dz-nav {
+  background-color: var(--bg-nav);
+  border-color: var(--border-subtle);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Smooth Page, Modal & Drawer Transitions */
+@keyframes dzPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dzFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dzScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes dzSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dzSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes dzColorLineSweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.4;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0%);
+    opacity: 0.85;
+  }
+}
+
+@keyframes dzColorLineFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes dzSparkDraw {
+  from {
+    stroke-dashoffset: 160;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.dz-page-enter {
+  animation: dzPageEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dz-fade-in {
+  animation: dzFadeIn 180ms ease-out both;
+}
+
+.dz-scale-in {
+  animation: dzScaleIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dz-slide-up {
+  animation: dzSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dz-slide-left {
+  animation: dzSlideLeft 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dz-color-line {
+  background: linear-gradient(90deg, #7C5DFA, #E84393, #F5B731, #20E370, #7C5DFA);
+  background-size: 250% 100%;
+  animation:
+    dzColorLineSweep 650ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    dzColorLineFlow 6s ease infinite;
+}
+
+.dz-spark-line {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 0;
+  animation: dzSparkDraw 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dz-page-enter,
+  .dz-fade-in,
+  .dz-scale-in,
+  .dz-slide-up,
+  .dz-slide-left,
+  .dz-color-line,
+  .dz-spark-line {
+    animation: none;
+  }
+}
+
+/* Clean Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(154, 150, 184, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(154, 150, 184, 0.48);
+}
+
+@page {
+  size: A4 portrait;
+  margin: 14mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body > *:not(#dizoora-print-root) {
+    display: none !important;
+  }
+  #dizoora-print-root {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  #dizoora-print-root .dz-print-toolbar {
+    display: none !important;
+  }
+  #dizoora-print-root .dz-print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
